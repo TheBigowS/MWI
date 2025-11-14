@@ -21,7 +21,9 @@
 // @grant        GM_getValue
 // @require      https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js
 // ==/UserScript==
- 
+
+// Last updated in 14NOV2025 by TheBigowS -> Fixed some translations from CN to EN
+
 (async function() {
     'use strict';
     const currentHostname = window.location.hostname;
@@ -1737,7 +1739,7 @@
  
         if (timeContainer) {
             const newElement = document.createElement('span');
-            newElement.textContent = `利润: ${formatPrice(getitemtotalBidValue - spenditemtotalAskValue,10)} [${formatPrice((getitemtotalBidValue - spenditemtotalAskValue) / (TotalSec / 3600) * 24,10)}/天]`;
+            newElement.textContent = `${isCN ? '利润' : 'Profit'}: ${formatPrice(getitemtotalBidValue - spenditemtotalAskValue,10)} [${formatPrice((getitemtotalBidValue - spenditemtotalAskValue) / (TotalSec / 3600) * 24,10)}/${isCN ? '天' : 'Day'}]`;
             newElement.style.color = 'gold';
             newElement.style.whiteSpace = 'nowrap';
             newElement.style.marginLeft = 'auto';
@@ -1745,7 +1747,7 @@
         }
         if (getItemContainer) {
             const newElement = document.createElement('span');
-            newElement.textContent = `产出:[${formatPrice(getitemtotalAskValue)}/${formatPrice(getitemtotalBidValue)}]`;
+            newElement.textContent = `${isCN ? '产出' : 'Output'}:[${formatPrice(getitemtotalAskValue)}/${formatPrice(getitemtotalBidValue)}]`;
             newElement.style.float = 'right';
             newElement.style.color = 'gold';
             newElement.style.whiteSpace = 'nowrap';
@@ -1753,7 +1755,7 @@
         }
         if (spendItemContainer) {
             const newElement = document.createElement('span');
-            newElement.textContent = `成本:[${formatPrice(spenditemtotalAskValue)}/${formatPrice(spenditemtotalBidValue)}]`;
+            newElement.textContent = `${isCN ? '成本' : 'Cost'}:[${formatPrice(spenditemtotalAskValue)}/${formatPrice(spenditemtotalBidValue)}]`;
             newElement.style.float = 'right';
             newElement.style.color = 'gold';
             newElement.style.whiteSpace = 'nowrap';
@@ -3513,7 +3515,7 @@
                 // 时间显示
                 const timeDisplay = minTime < 1
                 ? `${(minTime * 24).toFixed(1)} ${isCN ? "小时" : "Hour"}`
-                    : `${minTime.toFixed(1)}天`;
+                    : `${minTime.toFixed(1)}${isCN ? "天" : "Day"}`;
                 dataHtml += `
                 <div style="margin-top: 15px; padding-top: 10px; border-top: 1px solid #98a7e9;">
                     <p style="color: ${isMinTimePlayer ? 'red' : '#4CAF50'}; margin: 0; font-weight: bold; text-align: center;">${isCN ? "剩余时间" : "Duration"}: ${timeDisplay}</p>
